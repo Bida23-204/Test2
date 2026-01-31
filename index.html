@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tendai's 100th Birthday Invitation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="card">
+
+        <!-- Page 1 -->
+        <div class="page active">
+            <h1>You have been invited to Tendai's 100th birthday</h1>
+
+            <div class="image-options">
+                <label>
+                    <input type="radio" name="page1">
+                    <div class="image-box img1"></div>
+                </label>
+                <label>
+                    <input type="radio" name="page1">
+                    <div class="image-box img2"></div>
+                </label>
+                <label>
+                    <input type="radio" name="page1">
+                    <div class="image-box img3"></div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page">
+            <h1>VENUE</h1>
+            <p class="details">Tendai's house</p>
+
+            <h2>Date</h2>
+            <p class="details">Sunday 5 April 2026</p>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page">
+            <h1>Guest's Attire Theme</h1>
+
+            <div class="image-options">
+                <label>
+                    <input type="radio" name="page3">
+                    <div class="image-box attire1"></div>
+                </label>
+                <label>
+                    <input type="radio" name="page3">
+                    <div class="image-box attire2"></div>
+                </label>
+                <label>
+                    <input type="radio" name="page3">
+                    <div class="image-box attire3"></div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <button onclick="prevPage()">⬅ Back</button>
+            <button onclick="nextPage()">Next ➡</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const pages = document.querySelectorAll('.page');
+    let currentPage = 0;
+
+    function showPage(index) {
+        pages.forEach(page => page.classList.remove('active'));
+        pages[index].classList.add('active');
+    }
+
+    function nextPage() {
+        if (currentPage < pages.length - 1) {
+            currentPage++;
+            showPage(currentPage);
+        }
+    }
+
+    function prevPage() {
+        if (currentPage > 0) {
+            currentPage--;
+            showPage(currentPage);
+        }
+    }
+</script>
+
+</body>
+</html>
